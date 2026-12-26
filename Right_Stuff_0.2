@@ -32,7 +32,7 @@ function main(){
             let subA=document.querySelector('#primary #subA');
             if(subA){
                 let disp=
-                    '<div id="disp"></div>'+
+                    '<div id="disp">Right Stuff</div>'+
                     '<style>'+
                     'body:is([data-page-type="blog-entry"], '+
                     '[data-page-type="amember-entry-detail"]) #primary { '+
@@ -40,7 +40,9 @@ function main(){
                     'body:is([data-page-type="blog-entry"], '+
                     '[data-page-type="amember-entry-detail"]) #primary #subA { '+
                     'margin: 0 !important; width: 400px !important; } '+
-                    '#disp { width: 400px; height: 200px; background: gray; } </style>';
+                    '#disp { width: 400px; height: 200px; font: 40px Meiryo; '+
+                    'display: flex; justify-content: center; align-items: center; '+
+                    'color: #fff; background: #2196f3; } </style>';
 
                 if(!document.querySelector('#disp')){
                     subA.insertAdjacentHTML('beforeend', disp); }}
