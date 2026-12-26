@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.1
+// @version        0.2
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -13,33 +13,22 @@
 
 
 
-let target=document.querySelector('head > title');
-let monitor=new MutationObserver(main);
-monitor.observe(target, { childList: true });
+let target0=document.querySelector('head > title');
+let monitor0=new MutationObserver(main);
+monitor0.observe(target0, { childList: true });
 
 main();
 
 function main(){
+    let path=location.pathname;
+    if(path.includes('staff/entry-')){
 
-    let retry=0;
-    let interval=setInterval(wait_target, 50);
-    function wait_target(){
-        retry++;
-        if(retry>40){ // リトライ制限 2secまで
-            clearInterval(interval); }
-        let target=document.body; // 監視 target
-        if(target){
-            clearInterval(interval);
-            setTimeout(()=>{
-                page_setup();
-            },200);
-        }}
+        sub_disp();
 
+        let monitor1=new MutationObserver(sub_disp);
+        monitor1.observe(document.body, { childList: true });
 
-    function page_setup(){
-        let path=location.pathname;
-        if(path.includes('staff/entry-')){
-
+        function sub_disp(){
             let subA=document.querySelector('#primary #subA');
             if(subA){
                 let disp=
@@ -54,12 +43,10 @@ function main(){
                     '#disp { width: 400px; height: 200px; background: gray; } </style>';
 
                 if(!document.querySelector('#disp')){
-                    subA.insertAdjacentHTML('beforeend', disp); }
+                    subA.insertAdjacentHTML('beforeend', disp); }}
 
-            }
+        } // sub_disp()
 
-        }
-
-    } // page_setup()
+    } // if(path.includes('staff/entry-'))
 
 } // main()
