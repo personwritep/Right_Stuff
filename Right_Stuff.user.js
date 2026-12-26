@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.2
+// @version        0.3
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -13,9 +13,9 @@
 
 
 
-let target0=document.querySelector('head > title');
-let monitor0=new MutationObserver(main);
-monitor0.observe(target0, { childList: true });
+let target=document.querySelector('head > title');
+let monitor=new MutationObserver(main);
+monitor.observe(target, { childList: true });
 
 main();
 
@@ -32,7 +32,7 @@ function main(){
             let subA=document.querySelector('#primary #subA');
             if(subA){
                 let disp=
-                    '<div id="disp">Right Stuff</div>'+
+                    '<div id="list_wrap">'+
                     '<style>'+
                     'body:is([data-page-type="blog-entry"], '+
                     '[data-page-type="amember-entry-detail"]) #primary { '+
@@ -40,12 +40,35 @@ function main(){
                     'body:is([data-page-type="blog-entry"], '+
                     '[data-page-type="amember-entry-detail"]) #primary #subA { '+
                     'margin: 0 !important; width: 400px !important; } '+
-                    '#disp { width: 400px; height: 200px; font: 40px Meiryo; '+
-                    'display: flex; justify-content: center; align-items: center; '+
-                    'color: #fff; background: #2196f3; } </style>';
+                    '#list_wrap { width: 400px; height: 100%; border: 1px solid #aaa; background: #fff; } '+
+
+                    'ul._2yTbZsJp { overflow-y: scroll; max-height: 150vh; } '+
+
+                    '</style></div>';
 
                 if(!document.querySelector('#disp')){
-                    subA.insertAdjacentHTML('beforeend', disp); }}
+                    subA.insertAdjacentHTML('beforeend', disp); }
+
+
+                let list_wrap=document.querySelector('#list_wrap ');
+                if(list_wrap){
+                    loadPart(list_wrap); }
+
+                async function loadPart(container){
+                    let url="https://ameblo.jp/staff/entrylist.html"
+                    try {
+                        let response=await fetch(url);
+                        let htmlText=await response.text();
+                        let parser=new DOMParser(); // 文字列のHTMLを解析（画像などは読み込まれない）
+                        let doc=parser.parseFromString(htmlText, 'text/html');
+                        let target=doc.querySelector('.skin-blogArchive');
+                        if(target){
+                            container.appendChild(target); }
+                    } catch (e){ ; }
+
+                } // loadPart()
+
+            }
 
         } // sub_disp()
 
