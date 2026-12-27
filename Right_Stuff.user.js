@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.3
+// @version        0.4
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -29,46 +29,31 @@ function main(){
         monitor1.observe(document.body, { childList: true });
 
         function sub_disp(){
+            let page_style=
+                '<style class="page_style">'+
+                'body:is([data-page-type="blog-entry"], '+
+                '[data-page-type="amember-entry-detail"]) #primary { '+
+                'grid-template-columns: minmax(0, 1fr) 720px 400px minmax(0, 1fr); } '+
+                'body:is([data-page-type="blog-entry"], '+
+                '[data-page-type="amember-entry-detail"]) #primary #subA { '+
+                'margin: 0 !important; width: 400px !important; } '+
+                '#list_wrap { width: 400px; height: 150vh; border: 1px solid #aaa; background: #fff; } '+
+                '#list_if { width: 100%; height: 100%; border: none; } '+
+                '</style>';
+
+            if(!document.querySelector('.page_style')){
+                document.body.insertAdjacentHTML('beforeend', page_style); }
+
+
             let subA=document.querySelector('#primary #subA');
-            if(subA){
+            let profile=document.querySelector('#primary #profile');
+            if(subA && !profile){
                 let disp=
                     '<div id="list_wrap">'+
-                    '<style>'+
-                    'body:is([data-page-type="blog-entry"], '+
-                    '[data-page-type="amember-entry-detail"]) #primary { '+
-                    'grid-template-columns: minmax(0, 1fr) 720px 400px minmax(0, 1fr); } '+
-                    'body:is([data-page-type="blog-entry"], '+
-                    '[data-page-type="amember-entry-detail"]) #primary #subA { '+
-                    'margin: 0 !important; width: 400px !important; } '+
-                    '#list_wrap { width: 400px; height: 100%; border: 1px solid #aaa; background: #fff; } '+
-
-                    'ul._2yTbZsJp { overflow-y: scroll; max-height: 150vh; } '+
-
-                    '</style></div>';
-
-                if(!document.querySelector('#disp')){
-                    subA.insertAdjacentHTML('beforeend', disp); }
-
-
-                let list_wrap=document.querySelector('#list_wrap ');
-                if(list_wrap){
-                    loadPart(list_wrap); }
-
-                async function loadPart(container){
-                    let url="https://ameblo.jp/staff/entrylist.html"
-                    try {
-                        let response=await fetch(url);
-                        let htmlText=await response.text();
-                        let parser=new DOMParser(); // 文字列のHTMLを解析（画像などは読み込まれない）
-                        let doc=parser.parseFromString(htmlText, 'text/html');
-                        let target=doc.querySelector('.skin-blogArchive');
-                        if(target){
-                            container.appendChild(target); }
-                    } catch (e){ ; }
-
-                } // loadPart()
-
-            }
+                    '<iframe id="list_if" scrolling="no" src="https://ameblo.jp/staff/entrylist.html"></iframe>'+
+                    '</div>';
+                if(!document.querySelector('#list_wrap')){
+                    subA.insertAdjacentHTML('afterbegin', disp); }}
 
         } // sub_disp()
 
