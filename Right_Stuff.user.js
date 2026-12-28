@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.5
+// @version        0.6
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -37,8 +37,10 @@ function main(){
                 'body:is([data-page-type="blog-entry"], '+
                 '[data-page-type="amember-entry-detail"]) #primary #subA { '+
                 'margin: 0 !important; width: 400px !important; } '+
-                '#list_wrap { width: 400px; height: calc(100vh - 180px); '+
+                '#list_wrap { position: absolute; top: 160px; left: calc(50% + 200px); '+
+                'width: 400px; height: calc(100vh - 180px); '+
                 'border: 1px solid #aaa; background: #fff; } '+
+                '@media (max-width: 1134px){ #list_wrap { left: 760px; }} '+
                 '#list_if { width: 100%; height: 100%; border: none; } '+
                 '</style>';
 
@@ -46,15 +48,14 @@ function main(){
                 document.body.insertAdjacentHTML('beforeend', page_style); }
 
 
-            let subA=document.querySelector('#primary #subA');
             let profile=document.querySelector('#primary #profile');
-            if(subA && !profile){
+            if(!profile){
                 let disp=
                     '<div id="list_wrap">'+
                     '<iframe id="list_if" scrolling="no" src="https://ameblo.jp/staff/entrylist.html"></iframe>'+
                     '</div>';
                 if(!document.querySelector('#list_wrap')){
-                    subA.insertAdjacentHTML('afterbegin', disp); }}
+                    document.body.insertAdjacentHTML('beforeend', disp); }}
 
         } // sub_disp()
 
