@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.6
+// @version        0.7
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -90,10 +90,12 @@ function main(){
                 'display: flex; flex-direction: row-reverse; } '+
                 '[class="_4YrCDjDO"] { position: absolute; bottom: 8px; '+
                 'width: 100px; border-radius: 0; margin: 0 6px; } '+
+                '[class="_4YrCDjDO"] a { pointer-events: none; } '+
                 'img[class="_ZCx298r9"] { object-fit: contain; } '+
                 '[class="_Wvh8AK9V"] { padding: 0 6px; } '+
                 'h2[class="_xlCUUrOR"] { font: normal 15px/19px Mriryo } '+
-                'h2[class="_xlCUUrOR"] a { color: #222; text-decoration: none; } '+
+                'h2[class="_xlCUUrOR"] a { '+
+                'color: #222; text-decoration: none; pointer-events: none; } '+
                 '[class="_3uD0MXWz"] { '+
                 'margin-top: 0; font-size: 14px; gap: 0; } '+
                 '[class="_JCm-pSCf"] { font-size: 13px; } '+
@@ -105,6 +107,16 @@ function main(){
 
             if(!document.querySelector('.if_style')){
                 document.documentElement.insertAdjacentHTML('beforeend', style_inn); }
+
+
+            let main=document.querySelector('#main');
+            if(main){
+                main.addEventListener('click', function(event){
+                    let link=event.target.closest('a[class="_cfHCP77l"]');
+                    if(!link) return;
+                    let url=link.getAttribute('href');
+                    if(url){
+                        window.parent.location.href=url; }}); }
 
         }
 
