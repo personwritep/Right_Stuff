@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.7
+// @version        0.8
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -38,8 +38,7 @@ function main(){
                 '[data-page-type="amember-entry-detail"]) #primary #subA { '+
                 'margin: 0 !important; width: 400px !important; } '+
                 '#list_wrap { position: absolute; top: 160px; left: calc(50% + 200px); '+
-                'width: 400px; height: calc(100vh - 180px); '+
-                'border: 1px solid #aaa; background: #fff; } '+
+                'width: 400px; height: 1000px; border: 1px solid #aaa; background: #fff; } '+
                 '@media (max-width: 1134px){ #list_wrap { left: 760px; }} '+
                 '#list_if { width: 100%; height: 100%; border: none; } '+
                 '</style>';
@@ -47,19 +46,24 @@ function main(){
             if(!document.querySelector('.page_style')){
                 document.body.insertAdjacentHTML('beforeend', page_style); }
 
+            let if_src=sessionStorage.getItem('RightStuff_if');
+            if(!if_src || if_src===''){
+                if_src='https://ameblo.jp/staff/entrylist.html'; }
 
             let profile=document.querySelector('#primary #profile');
             if(!profile){
                 let disp=
                     '<div id="list_wrap">'+
-                    '<iframe id="list_if" scrolling="no" src="https://ameblo.jp/staff/entrylist.html"></iframe>'+
-                    '</div>';
+                    '<iframe id="list_if" scrolling="no" src="'+ if_src +'"></iframe></div>';
                 if(!document.querySelector('#list_wrap')){
                     document.body.insertAdjacentHTML('beforeend', disp); }}
 
         } // sub_disp()
 
     } // if(path.includes('staff/entry-'))
+    else{
+        if(document.querySelector('#list_wrap')){
+            document.querySelector('#list_wrap').remove(); }}
 
 
 
@@ -80,9 +84,10 @@ function main(){
                 '[class="_e8TwG94e"], [class="_-0hfc-jX"], [class="_UlMG4Fcw"], '+
                 '#app footer { display: none; } '+
 
-                '#main .skin-blogArchiveBody { '+
-                'height: 100vh; overflow-y: scroll; overflow-x: hidden; } '+
-                '[class="_diekjHqJ"] { margin: 0; padding: 24px 0; } '+
+                '[class="_pBmIppzy"] { height: 915px; overflow-y: scroll; overflow-x: hidden; '+
+                'margin-bottom: -1px; } '+
+                '[class="_diekjHqJ"] { margin: 0; padding: 16px 0; border-top: 1px solid #ccc; '+
+                'background: #fafbfd; } '+
                 '[class="_2yTbZsJp"] { display: block; } '+
                 '[class="_E-wUQTFx"] { '+
                 'margin: 0; padding: 8px 0; border-bottom: 1px solid #ccc; } '+
@@ -114,6 +119,9 @@ function main(){
                 main.addEventListener('click', function(event){
                     let link=event.target.closest('a[class="_cfHCP77l"]');
                     if(!link) return;
+                    let now_if=location.href;
+                    sessionStorage.setItem('RightStuff_if', now_if);
+
                     let url=link.getAttribute('href');
                     if(url){
                         window.parent.location.href=url; }}); }
