@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.8
+// @version        0.9
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -114,13 +114,31 @@ function main(){
                 document.documentElement.insertAdjacentHTML('beforeend', style_inn); }
 
 
+            setTimeout(()=>{
+                let box=document.querySelector('[class="_pBmIppzy"]');
+                if(box){
+                    let pos=sessionStorage.getItem('RightStuff_if_scroll');
+                    box.scrollTop=pos;
+                    setTimeout(()=>{
+                        sessionStorage.setItem('RightStuff_if', '');
+                        sessionStorage.setItem('RightStuff_if_scroll', 0);
+                    }, 20); }
+            }, 400);
+
+
             let main=document.querySelector('#main');
             if(main){
                 main.addEventListener('click', function(event){
                     let link=event.target.closest('a[class="_cfHCP77l"]');
                     if(!link) return;
+
                     let now_if=location.href;
+                    let now_scroll=0;
+                    let box=document.querySelector('[class="_pBmIppzy"]');
+                    if(box){
+                        now_scroll=box.scrollTop; }
                     sessionStorage.setItem('RightStuff_if', now_if);
+                    sessionStorage.setItem('RightStuff_if_scroll', now_scroll);
 
                     let url=link.getAttribute('href');
                     if(url){
