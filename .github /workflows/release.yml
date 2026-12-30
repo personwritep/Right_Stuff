@@ -1,0 +1,32 @@
+name: Scheduled UserScript Update
+
+on:
+  schedule:
+    # 【実行日時の設定】UTCで指定（日本時間 － 9時間）
+    # 例: 12月31日 07:00 に実行したい場合 → 12月30日 22:00 (UTC)
+    # 構文: '分 時 日 月 曜日'
+    - cron: '00 22 30 12 *'
+
+  # 手動でテスト実行するためのボタンを表示する設定
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: user.js を上書き
+        run: |
+          if [ -f "Right_Stuff_1.0" ]; then
+            cp "Right_Stuff_1.0" "Right_Stuff.user.js"
+          fi
+
+      - name: 更新ファイルをコミット
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update Auto"
