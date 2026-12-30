@@ -3,7 +3,6 @@ name: Scheduled Userscript Update
 on:
   schedule:
     # 【実行日時の設定】UTCで指定（日本時間 － 9時間）
-    # 例: 12月31日 07:00 に実行したい場合 → 12月30日 22:00 (UTC)
     # 構文: '分 時 日 月 曜日'
     - cron: '40 23 30 12 *'
 
