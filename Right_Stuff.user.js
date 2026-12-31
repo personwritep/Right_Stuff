@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Right Stuff
 // @namespace        http://tampermonkey.net/
-// @version        0.9
+// @version        1.0
 // @description        スタッフブログの右サイドバーに記事一覧を表示する
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/staff/*
@@ -41,6 +41,17 @@ function main(){
                 'width: 400px; height: 1000px; border: 1px solid #aaa; background: #fff; } '+
                 '@media (max-width: 1134px){ #list_wrap { left: 760px; }} '+
                 '#list_if { width: 100%; height: 100%; border: none; } '+
+
+                '[class="_l6C4nI3q"][data-blog-bar] [class="_Gnt458K0"] { gap: 20px; } '+
+                '[class="_l6C4nI3q"][data-blog-bar] [class="_N01o6452"] { '+
+                'flex: 0 0 auto; margin-top: 3px; } '+
+                '[class="_ufaGFx4V"] { margin-top: -5px; } '+
+                '[class="_l6C4nI3q"][data-blog-bar] [class="_sDGrYjv1"] { '+
+                'font-size: 1rem; overflow: visible; } '+
+                '[class="_l6C4nI3q"][data-blog-bar] [class="_Zj2c7cyp"] { display: flex; } '+
+                '[class="_D2QegkNV"]:nth-last-child(-n+2) { display: none; } '+
+                '[class="_l6C4nI3q"][data-blog-bar] [class="_XVJdlMAw"] { '+
+                'margin-left: -100px; } '+
                 '</style>';
 
             if(!document.querySelector('.page_style')){
